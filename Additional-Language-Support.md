@@ -470,7 +470,7 @@ The example configuration below is suitable for debugging a bare metal Rust exec
 
 ⚠️ Haskell debugger is a very recent piece of software, and is currently and actively being developed by [Rodrigo Mesquita](https://github.com/alt-romes), so do not hesitate to report bugs and suggestions [there](https://github.com/well-typed/haskell-debugger/issues), and feel free to [contact me too](https://matrix.to/#/@aster89:matrix.org) if you've troubles with the configuration below.
 
-Install [Haskell debugger](https://well-typed.github.io/haskell-debugger/) and make sure it uses `dap >= 0.7` ([before there was a bug preventing it to work with Vimspector](https://github.com/well-typed/haskell-debugger/issues/316)), e.g. by building [from source](https://github.com/well-typed/haskell-debugger):
+Install [Haskell debugger](https://well-typed.github.io/haskell-debugger/) and make sure it uses `dap >= 0.7` (Haskell debugger needs to be at [40886d1](https://github.com/well-typed/haskell-debugger/commit/40886d1ce1ed30a6388a2e8e0455988f8863107f) or after; [before there was a bug preventing it to work with Vimspector](https://github.com/well-typed/haskell-debugger/issues/316)), e.g. by building [from source](https://github.com/well-typed/haskell-debugger):
 ```bash
 git clone https://github.com/well-typed/haskell-debugger
 cd haskell-debugger
