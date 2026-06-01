@@ -1,5 +1,3 @@
-
-
 # Introduction
 
 This page details how to make Vimspector work for languages not officially
@@ -514,25 +512,33 @@ For specific configuration, see https://well-typed.github.io/haskell-debugger/.
 
 In order to be able to step through a larger project (e.g. Haskell Language Server codebase), [I](https://matrix.to/#/@aster89:matrix.org) followed the instructions in [this comment](https://github.com/well-typed/haskell-debugger/issues/320#issuecomment-4562806288).
 
-Among other things, those instructions tell you to create the following `hie.yaml` file in the project's root:
-```yaml
-cradle:
-  cabal:
-    component: "all"
-```
-This causes HLS to use the equivalent of `cabal repl all`, which fails unless you tell HLS to use the `multi-repl` feature (because it's turned off by deafult, at the time of writing), which makes HLS run `cabal repl --enable-multi-repl all`.
+Among other things, two aspects are mostly important 
 
-To tell HLS to use `multi-repl`, make sure to set [`haskell.sessionLoading` to `"multipleComponents"`](https://haskell-language-server.readthedocs.io/en/latest/configuration.html#language-specific-server-options). This can be done by putting this in your `.ycm_extra_conf.py`'s definition of `Setting`:
-```python3
-  if kwargs[ 'language' ] == 'haskell-language-server':
-    return {
-      'ls': {
-        'haskell': {
-            'sessionLoading': 'multipleComponents'
+  - those instructions tell you to create the following `hie.yaml` file in the project's root:
+    ```yaml
+    cradle:
+      cabal:
+        component: "all"
+    ```
+    This causes HLS to use the equivalent of `cabal repl all`, which fails unless you tell HLS to use the `multi-repl` feature (because it's turned off by deafult, at the time of writing), which makes HLS run `cabal repl --enable-multi-repl all`.
+
+    To tell HLS to use `multi-repl`, make sure to set [`haskell.sessionLoading` to `"multipleComponents"`](https://haskell-language-server.readthedocs.io/en/latest/configuration.html#language-specific-server-options). This can be done by putting this in your `.ycm_extra_conf.py`'s definition of `Setting`:
+    ```python3
+      if kwargs[ 'language' ] == 'haskell-language-server':
+        return {
+          'ls': {
+            'haskell': {
+                'sessionLoading': 'multipleComponents'
+            }
+          }
         }
-      }
-    }
-```
+    ```
+  - for reasons explained at that comment, the debugger is slow, so you better tell this to Vimspector, by adding the follow lines under `adapters.Haskell-debugger` (the default values are 5000 and 15000, as you can see [in the schema](https://puremourning.github.io/vimspector/schema/vimspector.schema.json); after some experimentation, I found the default these values work for me):
+    ```json
+          "sync_timeout": 5000,
+          "async_timeout": 70000,
+    ```
+
 Also don't forget to install needed libraries, e.g. [`hspec-discover`](https://hackage.haskell.org/package/hspec-discover) (which can be installed via `cabal install hspec-discover`; **_don't_** `cabal install --lib hspec-discover`).
 
 # Help wanted
