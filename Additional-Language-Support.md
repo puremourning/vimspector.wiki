@@ -1,4 +1,5 @@
 
+
 # Introduction
 
 This page details how to make Vimspector work for languages not officially
@@ -509,11 +510,19 @@ For specific configuration, see https://well-typed.github.io/haskell-debugger/.
 }
 ```
 
-## Debugging a larger project (HLS)
+## Debugging a larger project
 
-In order to be able to step through Haskell Language Server codebase, [I](https://matrix.to/#/@aster89:matrix.org) followed the instructions in [this comment](https://github.com/well-typed/haskell-debugger/issues/320#issuecomment-4562806288).
+In order to be able to step through a larger project (e.g. Haskell Language Server codebase), [I](https://matrix.to/#/@aster89:matrix.org) followed the instructions in [this comment](https://github.com/well-typed/haskell-debugger/issues/320#issuecomment-4562806288).
 
-Also, at the time of writing, make sure to set `haskell.sessionLoading` to `"multipleComponents"` (otherwise HLS would crash; `multipleComponents` is documented [here](https://haskell-language-server.readthedocs.io/en/latest/configuration.html#language-specific-server-options)). This can be done by putting this in your `.ycm_extra_conf.py`'s definition of `Setting`:
+Among other things, those instructions tell you to create the following `hie.yaml` file in the project's root:
+```yaml
+cradle:
+  cabal:
+    component: "all"
+```
+This causes HLS to use the equivalent of `cabal repl all`, which fails unless you tell HLS to use the `multi-repl` feature (because it's turned off by deafult, at the time of writing), which makes HLS run `cabal repl --enable-multi-repl all`.
+
+To tell HLS to use `multi-repl`, make sure to set [`haskell.sessionLoading` to `"multipleComponents"`](https://haskell-language-server.readthedocs.io/en/latest/configuration.html#language-specific-server-options). This can be done by putting this in your `.ycm_extra_conf.py`'s definition of `Setting`:
 ```python3
   if kwargs[ 'language' ] == 'haskell-language-server':
     return {
