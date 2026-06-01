@@ -1,3 +1,4 @@
+
 # Introduction
 
 This page details how to make Vimspector work for languages not officially
@@ -507,6 +508,23 @@ For specific configuration, see https://well-typed.github.io/haskell-debugger/.
   }
 }
 ```
+
+## Debugging a larger project (HLS)
+
+In order to be able to step through Haskell Language Server codebase, [I](https://matrix.to/#/@aster89:matrix.org) followed the instructions in [this comment](https://github.com/well-typed/haskell-debugger/issues/320#issuecomment-4562806288).
+
+Also, at the time of writing, make sure to set `haskell.sessionLoading` to `"multipleComponents"` (otherwise HLS would crash; `multipleComponents` is documented [here](https://haskell-language-server.readthedocs.io/en/latest/configuration.html#language-specific-server-options)). This can be done by putting this in your `.ycm_extra_conf.py`:
+```python3
+  if kwargs[ 'language' ] == 'haskell-language-server':
+    return {
+      'ls': {
+        'haskell': {
+            'sessionLoading': 'multipleComponents'
+        }
+      }
+    }
+```
+Also don't forget to install needed libraries, e.g. [`hspec-discover`](https://hackage.haskell.org/package/hspec-discover) (which can be installed via `cabal install hspec-discover`; **_don't_** `cabal install --lib hspec-discover`).
 
 # Help wanted
 
