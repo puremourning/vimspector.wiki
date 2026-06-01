@@ -485,14 +485,14 @@ For specific configuration, see https://well-typed.github.io/haskell-debugger/.
 {
   "$schema": "https://puremourning.github.io/vimspector/schema/vimspector.schema.json#",
   "adapters": {
-    "Haskell debugger": {
+    "Haskell-debugger": {
       "port": "${unusedLocalPort}",
       "command": ["hdb", "server", "--port", "${unusedLocalPort}"]
     }
   },
   "configurations": {
     "Launch Haskell": {
-      "adapter": "Haskell debugger",
+      "adapter": "Haskell-debugger",
       "filetypes": [ "haskell" ],
       "configuration": {
         "type": "haskell-debugger",
