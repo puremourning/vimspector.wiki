@@ -533,13 +533,15 @@ Among other things, two aspects are mostly important
           }
         }
     ```
-  - for reasons explained at that comment, the debugger is slow, so you better tell this to Vimspector, by adding the follow lines under `adapters.Haskell-debugger` (the default values are 5000 and 15000, as you can see [in the schema](https://puremourning.github.io/vimspector/schema/vimspector.schema.json); after some experimentation, I found the default these values work for me):
+  - for reasons explained at that comment, the debugger is slow, so you better tell this to Vimspector, by adding the following lines under `adapters.Haskell-debugger` in the `.vimspector.json` file above:
     ```json
           "sync_timeout": 5000,
           "async_timeout": 70000,
     ```
+    the default values are `5000` and `15000` (as per [the schema](https://puremourning.github.io/vimspector/schema/vimspector.schema.json)), and after some experimentation, I found `5000` and `70000` work for me.
 
 Also don't forget to install needed libraries, e.g. [`hspec-discover`](https://hackage.haskell.org/package/hspec-discover) (which can be installed via `cabal install hspec-discover`; **_don't_** `cabal install --lib hspec-discover`).
+
 
 # Help wanted
 
